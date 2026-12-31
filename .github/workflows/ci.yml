@@ -63,4 +63,4 @@ jobs:
       - name: Build Next.js app
         run: npm run build
         env:
-          NEXT_PUBLIC_API_URL: ${{ secrets.taskpil0t.vercel.app}}
+          NEXT_PUBLIC_API_URL: ${{ https://taskflow-api.onrender.com}}
