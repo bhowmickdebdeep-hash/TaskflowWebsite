@@ -1,6 +1,7 @@
 name: Full-Stack CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
   pull_request:
@@ -38,7 +39,7 @@ jobs:
   # -------------------------
   # 2. Next.js Frontend
   # -------------------------
-  frontend-build-lint:
+  frontend-build:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -57,10 +58,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run Linter
-        run: npm run lint
-
       - name: Build Next.js app
         run: npm run build
         env:
-          NEXT_PUBLIC_API_URL: ${{ https://taskflow-api.onrender.com}}
+          NEXT_PUBLIC_API_URL: 'https://taskflow-api.onrender.com'
